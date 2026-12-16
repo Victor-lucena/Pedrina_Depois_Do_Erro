@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAULT — Game Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">VAULT<span>.</span></a>
+
+      <nav class="nav">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#categorias">Gêneros</a>
+      </nav>
+
+      <div class="actions">
+        <input id="searchInput" type="search" placeholder="Buscar jogos...">
+        <button id="favFilterBtn" class="icon-btn" title="Favoritos">♡ <span id="favCount">0</span></button>
+        <button id="cartOpenBtn" class="icon-btn" title="Carrinho">🛒 <span id="cartCount">0</span></button>
+        <button id="loginBtn" class="btn btn-outline">Entrar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero" id="hero">
+      <div class="hero-info">
+        <span class="kicker">DESTAQUE DA SEMANA</span>
+        <h1 id="heroTitle">Cyberpunk 2077</h1>
+        <p id="heroDesc">Histórias inesquecíveis. Mundos sem limites. Sua próxima obsessão começa aqui.</p>
+        <div class="hero-btns">
+          <button id="heroActionBtn" class="btn btn-primary">Ver jogo ↗</button>
+          <button id="heroNextBtn" class="btn btn-outline">Próximo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="section" id="catalogo">
+      <div class="section-top">
+        <div>
+          <span class="kicker">01 / CATÁLOGO</span>
+          <h2>Descubra seu <span>próximo jogo.</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="tabs" id="filterTabs">
+            <button class="tab active" data-filter="all">Todos</button>
+            <button class="tab" data-filter="deals">Em oferta</button>
+            <button class="tab" data-filter="new">Novidades</button>
+          </div>
+          <select id="sortSelect">
+            <option value="default">Destaques</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="rating">Melhor avaliação</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="game-grid" id="catalogGrid"></div>
+      <p class="empty-msg" id="emptyMsg" hidden>Nenhum jogo encontrado com esses filtros.</p>
+    </section>
+
+    <!-- Ofertas -->
+    <section class="section deals-box" id="ofertas">
+      <div class="deals-header">
+        <div>
+          <span class="kicker">02 / DROP DEALS</span>
+          <h2>Ofertas por tempo limitado<span>.</span></h2>
+        </div>
+        <div class="timer" id="countdown">08:42:16</div>
+      </div>
+      <div class="game-grid deals-grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- Gêneros -->
+    <section class="section" id="categorias">
+      <span class="kicker">03 / TERRITÓRIOS</span>
+      <h2>Navegue por <span>gênero.</span></h2>
+      <div class="genre-grid" id="genreGrid">
+        <button class="genre-card" data-genre="Ação"><strong>Ação</strong><small>Reflexo no limite ↗</small></button>
+        <button class="genre-card" data-genre="RPG"><strong>RPG</strong><small>Outra vida te espera ↗</small></button>
+        <button class="genre-card" data-genre="Indie"><strong>Indie</strong><small>Mundos únicos ↗</small></button>
+        <button class="genre-card" data-genre="Sobrevivência"><strong>Sobrevivência</strong><small>Até onde aguenta? ↗</small></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand">VAULT<span>.</span></span>
+      <small>© 2026 VAULT GAME MARKET — PROJETO DEMONSTRATIVO</small>
+    </div>
+  </footer>
+
+  <!-- Carrinho -->
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Seu Carrinho<span>.</span></h3>
+      <button id="cartCloseBtn" class="icon-btn">✕</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="drawer-footer">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button id="checkoutBtn" class="btn btn-primary full">Finalizar Compra ↗</button>
+    </div>
+  </aside>
+
+  <!-- Modal Único (Detalhes / Login / Checkout) -->
+  <dialog class="modal" id="appModal">
+    <button class="modal-close" id="modalCloseBtn">✕</button>
+    <div id="modalContent"></div>
+  </dialog>
+
+  <div class="toast-box" id="toastBox"></div>
+</body>
+</html>
